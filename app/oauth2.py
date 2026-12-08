@@ -8,7 +8,7 @@ from . import schemas
 
 oauth2_schema = OAuth2PasswordBearer("login")
 
-SECRECT_KEY = settings.secrect_key
+SECRET_KEY = settings.secret_key
 
 ALGORITHM = settings.algorithm
 
@@ -21,22 +21,19 @@ def create_token(data: dict):
     expire = datetime.utcnow() + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
     to_encode.update({"exp": expire})
 
-    encode_jwt = jwt.encode(to_encode, SECRECT_KEY, algorithm=ALGORITHM)
+    encode_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
     return encode_jwt
 
 
 def verify_token(token: str, details_exception):
     try:
-        payload = jwt.decode(token, SECRECT_KEY, algorithms=[ALGORITHM])
-        print("JWT PAYLOAD:", payload)
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
 
         id: int = payload.get("admin_id")
-        print("ADMIN ID:", id)
         if id is None:
             raise details_exception
         token = schemas.TokenData(admin_id=id)
     except InvalidTokenError as e:
-        print("JWT ERROR:", str(e))
         raise details_exception
     return token.admin_id
 

@@ -5,7 +5,7 @@ from pydantic import EmailStr
 
 
 def smtp(
-    recever_email: EmailStr,
+    receiver_email: EmailStr,
     sender_email: EmailStr,
     subject: str,
     body: str,
@@ -14,7 +14,7 @@ def smtp(
 
     message["From"] = settings.email
     message["Reply-To"] = sender_email
-    message["To"] = recever_email
+    message["To"] = receiver_email
     message["Subject"] = subject
 
     message.set_content(body)
