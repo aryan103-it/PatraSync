@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 
 
 class AdminCreate(BaseModel):
@@ -23,6 +23,6 @@ class TokenData(BaseModel):
 
 
 class Email(BaseModel):
-    sender_email: str
-    subject: str
-    body: str
+    sender_email: EmailStr
+    subject: str = Field(min_length=1, max_length=300)
+    body: str = Field(min_length=1, max_length=10000)

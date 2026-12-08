@@ -21,7 +21,7 @@ def create_token(data: dict):
     expire = datetime.utcnow() + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
     to_encode.update({"exp": expire})
 
-    encode_jwt = jwt.encode(to_encode, SECRECT_KEY, algorithms=ALGORITHM)
+    encode_jwt = jwt.encode(to_encode, SECRECT_KEY, algorithm=ALGORITHM)
     return encode_jwt
 
 

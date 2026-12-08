@@ -1,21 +1,54 @@
-from fastapi import APIRouter, status, HTTPException, responses, Depends
-from fastapi.security import OAuth2PasswordRequestForm
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import SQLAlchemyError
 from ..database import get_db
-from .. import schemas, models, utils, oauth2
+from .. import schemas, models, api_key, emails_utility
+import smtplib
 
 router = APIRouter(prefix=("/message"), tags=["Message"])
 
 
 @router.post("/")
-def message(email: schemas.Email, db: Session = Depends(get_db)):
+def message(
+    email: schemas.Email,
+    current_admin: models.Admins = Depends(api_key.get_current_admin),
+    db: Session = Depends(get_db),
+):
+    try:
+        emails_utility.smtp(
+            current_admin.receiver_email, email.sender_email, email.subject, email.body
+        )
+
+    except smtplib.SMTPAuthenticationError:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Email service authentication failed.",
+        )
+    except smtplib.SMTPException:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Email service is temporarily unavailable.",
+        )
+    except OSError:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Email service is temporarily unavailable.",
+        )
 
     new_message = models.Emails(
-        admin_id=oauth2.verify_token,
+        admin_id=current_admin.id,
         sender_email=email.sender_email,
         subject=email.subject,
     )
-    db.add(new_message)
-    db.commit()
-    db.refresh()
-    return "Email Sent Sucessfully!!"
+    try:
+        db.add(new_message)
+        db.commit()
+        db.refresh(new_message)
+    except SQLAlchemyError:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Email was delivered, but failed to save its metadata.",
+        )
+
+    return "Email sent successfully."
