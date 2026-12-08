@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 from ..database import get_db
-from .. import schemas, models, api_key, emails_utility
+from .. import schemas, models, api_key, emails_utility, rate_limiter
 import smtplib
 
 router = APIRouter(prefix=("/message"), tags=["Message"])
@@ -11,9 +11,14 @@ router = APIRouter(prefix=("/message"), tags=["Message"])
 @router.post("/")
 def message(
     email: schemas.Email,
-    current_admin: models.Admins = Depends(api_key.get_current_admin),
+    current_api_key: models.APIKey = Depends(api_key.get_current_api_key),
     db: Session = Depends(get_db),
 ):
+
+    rate_limiter.rate_limit(current_api_key.id)
+
+    current_admin = current_api_key.admin
+
     try:
         emails_utility.smtp(
             current_admin.receiver_email, email.sender_email, email.subject, email.body
@@ -40,6 +45,7 @@ def message(
         sender_email=email.sender_email,
         subject=email.subject,
     )
+
     try:
         db.add(new_message)
         db.commit()

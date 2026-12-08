@@ -42,3 +42,20 @@ def get_current_admin(
     # admin = api_key_record
 
     return admin
+
+
+def get_current_api_key(
+    api_key: str = Header(..., alias="X-API-key"), db: Session = Depends(get_db)
+):
+    key_hash = hashlib.sha256(api_key.encode()).hexdigest()
+
+    api_key_record = (
+        db.query(models.APIKey).filter(models.APIKey.key_hash == key_hash).first()
+    )
+
+    if not api_key_record:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid API-Key."
+        )
+
+    return api_key_record
