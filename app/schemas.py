@@ -3,7 +3,7 @@ from pydantic import BaseModel, EmailStr, Field
 
 class AdminCreate(BaseModel):
     email: EmailStr
-    password: str
+    password: str = Field(min_length=8, max_length=128)
     receiver_email: EmailStr
 
 

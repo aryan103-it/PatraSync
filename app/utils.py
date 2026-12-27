@@ -7,5 +7,5 @@ def hash(password: str) -> str:
     return password_hash.hash(password)
 
 
-def verify_password(password, hashed):
+def verify_password(password, hashed) -> bool:
     return password_hash.verify(password, hashed)

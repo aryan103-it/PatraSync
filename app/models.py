@@ -33,7 +33,7 @@ class APIKey(Base):
     admin_id = Column(
         Integer, ForeignKey("admins.id", ondelete="CASCADE"), nullable=False
     )
-    key_hash = Column(String, nullable=False)
+    key_hash = Column(String, nullable=False, unique=True)
     created_at = Column(TIMESTAMP, nullable=False, default=func.now())
 
     admin = relationship("Admins")

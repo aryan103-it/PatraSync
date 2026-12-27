@@ -28,5 +28,5 @@ def check_db_connection():
         logger.info("Database connected successfully!")
 
     except Exception:
-        logger.exception(f"Database connection failed: {e}")
+        logger.exception("Database connection failed:")
         raise
