@@ -1,8 +1,7 @@
 [project]
 name = "emailsending-api"
 version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
+description = "A FastAPI email-sending API with JWT authentication and API key management"readme = "README.md"
 authors = [
     { name = "aryan103-it", email = "aaryanbaral103@gmail.com" }
 ]
