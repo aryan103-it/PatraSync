@@ -1,6 +1,7 @@
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker, declarative_base
 from .config import settings
+from .logging import logger
 
 SQLALCHEMY_DATABASE_URL = f"postgresql://{settings.database_username}:{settings.database_password}@{settings.database_hostname}:{settings.database_port}/{settings.database_name}"
 
@@ -24,8 +25,8 @@ def check_db_connection():
     try:
         with engine.connect() as connection:
             connection.execute(text("SELECT 1"))
-        print("Database connected successfully!")
+        logger.info("Database connected successfully!")
 
-    except Exception as e:
-        print(f"Database connection failed: {e}")
+    except Exception:
+        logger.exception(f"Database connection failed: {e}")
         raise

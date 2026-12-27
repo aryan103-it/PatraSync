@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 from ..database import get_db
 from .. import schemas, models, api_key, emails_utility, rate_limiter
+from ..logging import logger
 import smtplib
 
 router = APIRouter(prefix=("/message"), tags=["Message"])
@@ -25,16 +26,19 @@ def message(
         )
 
     except smtplib.SMTPAuthenticationError:
+        logger.exception("SMTP authentication failed.")
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
             detail="Email service authentication failed.",
         )
     except smtplib.SMTPException:
+        logger.exception("SMTP delivery failed.")
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
             detail="Email service is temporarily unavailable.",
         )
     except OSError:
+        logger.exception("SMTP connection failed.")
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Email service is temporarily unavailable.",

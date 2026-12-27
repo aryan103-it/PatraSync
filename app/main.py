@@ -1,6 +1,11 @@
+import logging
 from fastapi import FastAPI, APIRouter
 from .database import get_db, engine
 from .routers import admin, auth, email
+
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
+)
 
 app = FastAPI(title="Patrasync(EmailSending)-API")
 
