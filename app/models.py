@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, ForeignKey
+from sqlalchemy import Column, Integer, String, ForeignKey, func
 from sqlalchemy.sql.sqltypes import TIMESTAMP
 from sqlalchemy.sql.expression import text
 from sqlalchemy.orm import relationship
@@ -11,7 +11,7 @@ class Admins(Base):
     email = Column(String, unique=True, nullable=False)
     password = Column(String, nullable=False)
     receiver_email = Column(String, nullable=False)
-    created_at = Column(TIMESTAMP, nullable=False, server_default=text("now()"))
+    created_at = Column(TIMESTAMP, nullable=False, default=func.now())
 
 
 class Emails(Base):
@@ -22,7 +22,7 @@ class Emails(Base):
     )
     sender_email = Column(String, nullable=False)
     subject = Column(String)
-    created_at = Column(TIMESTAMP, nullable=False, server_default=text("now()"))
+    created_at = Column(TIMESTAMP, nullable=False, default=func.now())
 
     admin = relationship("Admins")
 
@@ -34,6 +34,6 @@ class APIKey(Base):
         Integer, ForeignKey("admins.id", ondelete="CASCADE"), nullable=False
     )
     key_hash = Column(String, nullable=False)
-    created_at = Column(TIMESTAMP, nullable=False, server_default=text("now()"))
+    created_at = Column(TIMESTAMP, nullable=False, default=func.now())
 
     admin = relationship("Admins")

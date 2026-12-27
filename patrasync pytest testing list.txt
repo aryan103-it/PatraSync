@@ -1,0 +1,28 @@
+1. Admin registration — test_admin.py
+- [x] Root endpoint returns 200.
+- [x] Admin registration succeeds.
+- [x] Password is hashed before database storage.
+- [x] Invalid email returns 422.
+- [x] Missing required fields return 422.
+- [x] Duplicate email returns 409.
+2. Authentication — test_auth.py
+- [x] Login with valid credentials returns JWT.
+- [x] Login with incorrect password returns 403.
+- [x] Login with unregistered email returns 403.
+- [x] Invalid JWT is rejected.
+3. API key management — test_api_key.py
+- [x] Authenticated admin can generate an API key.
+- [x] Unauthenticated user cannot generate an API key.
+- [x] API key is stored as a hash, not plaintext.
+- [x] Invalid API key is rejected.
+4. Email endpoint — test_email.py
+- [x] Valid API key successfully sends an email (mock SMTP).
+- [x] Email metadata is saved in the database.
+- [x] Email body is not saved in the database.
+- [x] Invalid API key is rejected.
+- [x] SMTP failure returns 502.
+- [x] OS Error returns 503.
+5. Rate limiter — test_rate_limiter.py
+- [ ] First 10 requests are allowed.
+- [ ] 11th request returns 429.
+- [ ] Rate limit resets after 60 seconds.
