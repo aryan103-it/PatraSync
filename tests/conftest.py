@@ -39,6 +39,7 @@ def client(session):
     rate_limiter.requests.clear()
     yield TestClient(app)
     app.dependency_overrides.clear()
+    rate_limiter.requests.clear()
 
 
 @pytest.fixture()

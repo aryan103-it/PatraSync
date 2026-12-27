@@ -16,7 +16,7 @@ def test_10_request_per_minute(mock_smtp, client, authenticated_api_key):
 
     assert response.status_code == 200
 
-    mock_smtp.call_count = 10
+    assert mock_smtp.call_count == 10
 
 
 @patch("app.routers.email.emails_utility.smtp")
@@ -37,7 +37,7 @@ def test_11th_request_fails(mock_smtp, client, authenticated_api_key):
         response.json()["detail"]
         == "API Request Limit Exceeded, Please Try Again Later "
     )
-    mock_smtp.call_count = 11
+    assert mock_smtp.call_count == 10
 
 
 @patch("app.routers.email.emails_utility.smtp")
@@ -70,4 +70,4 @@ def test_rate_limit_reset(mock_time, mock_smtp, client, authenticated_api_key):
 
     assert response.status_code == 200  # Should succeed after reset
 
-    mock_smtp.call_count = 11  # Total calls made to smtp
+    assert mock_smtp.call_count == 11  # Total calls made to smtp

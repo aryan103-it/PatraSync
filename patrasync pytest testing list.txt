@@ -23,6 +23,6 @@
 - [x] SMTP failure returns 502.
 - [x] OS Error returns 503.
 5. Rate limiter — test_rate_limiter.py
-- [ ] First 10 requests are allowed.
-- [ ] 11th request returns 429.
-- [ ] Rate limit resets after 60 seconds.
+- [x] First 10 requests are allowed.
+- [x] 11th request returns 429.
+- [x] Rate limit resets after 60 seconds.
