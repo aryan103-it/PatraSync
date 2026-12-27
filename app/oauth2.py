@@ -33,7 +33,7 @@ def verify_token(token: str, details_exception):
         if id is None:
             raise details_exception
         token = schemas.TokenData(admin_id=id)
-    except InvalidTokenError as e:
+    except InvalidTokenError:
         raise details_exception
     return token.admin_id
 

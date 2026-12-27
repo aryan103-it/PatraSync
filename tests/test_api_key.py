@@ -1,6 +1,5 @@
-from app import models, utils
+from app import models
 import hashlib
-import secrets
 
 
 def test_api_key_generation(client):

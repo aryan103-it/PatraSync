@@ -1,6 +1,6 @@
 from fastapi import Depends, Header, HTTPException, status
 from sqlalchemy.orm import Session
-from . import models, schemas
+from . import models
 from .database import get_db
 import hashlib
 import secrets
@@ -38,8 +38,6 @@ def get_current_admin(
         .filter(models.Admins.id == api_key_record.admin_id)
         .first()
     )
-
-    # admin = api_key_record
 
     return admin
 
