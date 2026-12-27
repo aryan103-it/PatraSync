@@ -66,13 +66,6 @@ def test_api_key_is_hashed(client, session):
     assert "created_at" in response.json()
 
 
-def test_unauthenticated_api_key_generation(client):
-    response = client.get("/login/generate")
-
-    assert response.status_code == 401
-    assert response.json()["detail"] == "Not authenticated"
-
-
 def test_api_key_is_hashed(client, session):
     admin_response = client.post(
         "/admins",

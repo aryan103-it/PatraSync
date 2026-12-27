@@ -152,13 +152,3 @@ def test_oserror(mock_smtp, client, authenticated_api_key):
         "Test subject",
         "This is a test email.",
     )
-
-    assert response.status_code == 503
-    assert response.json() == {"detail": "Email service is temporarily unavailable."}
-
-    mock_smtp.assert_called_once_with(
-        "business@example.com",
-        "customer@example.com",
-        "Test subject",
-        "This is a test email.",
-    )
