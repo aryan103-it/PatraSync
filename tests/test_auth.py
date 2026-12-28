@@ -1,4 +1,4 @@
-def test_login_valid_crenditials(client):
+def test_login_valid_credentials(client):
     client.post(
         "/admins",
         json={

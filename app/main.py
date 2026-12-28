@@ -1,6 +1,5 @@
 import logging
-from fastapi import FastAPI, APIRouter
-from .database import get_db, engine
+from fastapi import FastAPI
 from .routers import admin, auth, email
 
 logging.basicConfig(

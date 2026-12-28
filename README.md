@@ -1,4 +1,4 @@
-# PatraSync
+  # PatraSync
 
 A backend email-sending API built with **FastAPI** that allows registered admins to receive emails from external applications through secure API keys.
 
@@ -32,7 +32,7 @@ PatraSync provides admin authentication, API key management, email delivery thro
 | pwdlib + Argon2 | Password hashing |
 | Gmail SMTP | Email delivery |
 | pytest | Automated testing |
-| HTTPX | API testing support |
+| httpx2 | API testing support |
 | uv | Dependency and project management |
 
 ## How It Works
@@ -413,4 +413,4 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE.md) fi
 
 **aryan103-it**
 
-GitHub: [https://github.com/aryan103-it](https://github.com/aryan103-it)
+GitHub: [https://github.com/aryan103-it](https://github.com/aryan103-it) 
